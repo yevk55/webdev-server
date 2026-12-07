@@ -21,7 +21,7 @@ export default function UserRoutes(app) {
     req.session["currentUser"] = currentUser;
     res.json(currentUser);
   };
-  const profile = async (req, res) => {
+  const profile = (req, res) => {
     const currentUser = req.session["currentUser"];
     if (!currentUser) {
       res.sendStatus(401);
@@ -29,7 +29,7 @@ export default function UserRoutes(app) {
     }
     res.json(currentUser);
   };
-  const signout = async (req, res) => {
+  const signout = (req, res) => {
     req.session.destroy();
     res.sendStatus(200);
   };

@@ -6,10 +6,6 @@ export default function AssignmentRoutes(app) {
     const assignments = await dao.findAssignmentsForCourse(courseId);
     res.json(assignments);
   };
-  const findAssignmentById = async (req, res) => {
-    const assignment = await dao.findAssignmentById(req.params.assignmentId);
-    res.json(assignment);
-  };
   const createAssignmentForCourse = async (req, res) => {
     const { courseId } = req.params;
     const created = await dao.createAssignment({
@@ -31,7 +27,6 @@ export default function AssignmentRoutes(app) {
   };
   app.get("/api/courses/:courseId/assignments", findAssignmentsForCourse);
   app.post("/api/courses/:courseId/assignments", createAssignmentForCourse);
-  app.get("/api/assignments/:assignmentId", findAssignmentById);
   app.delete("/api/assignments/:assignmentId", deleteAssignment);
   app.put("/api/assignments/:assignmentId", updateAssignment);
 }
